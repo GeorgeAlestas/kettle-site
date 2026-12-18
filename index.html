@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kettle Support</title>
+  <meta name="description" content="Help and support for Kettle, a Mac menu bar app that watches your Slurm jobs and tells you when they finish.">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="hero">
+    <img src="icon.png" alt="Kettle icon: a cream kettle with three status lights">
+    <h1>Kettle</h1>
+    <p class="tagline">A watched pot never boils. Kettle watches your Slurm jobs from the Mac menu bar and tells you when they finish.</p>
+    <div class="buttons">
+      <a class="button primary" href="mailto:alestasg@gmail.com?subject=Kettle%20support">Email support</a>
+      <a class="button" href="privacy.html">Privacy policy</a>
+    </div>
+  </header>
+
+  <h2>Getting started</h2>
+  <p>Kettle runs in the menu bar and has no Dock icon. After opening it, look for the kettle at the top right of your screen and click it.</p>
+  <p>Click the gear, enter your cluster's SSH host and click <strong>Save and check now</strong>. The host is what you'd type after <code>ssh</code> in Terminal: an alias from <code>~/.ssh/config</code> such as <code>mycluster</code>, or <code>you@login.example.edu</code>. Kettle runs <code>squeue</code> and <code>sacct</code> there over your own SSH connection; nothing is installed on the cluster.</p>
+  <p>No cluster handy? Enter <code>demo</code> as the host to watch a simulated one.</p>
+
+  <h2>Frequently asked questions</h2>
+  <div class="card">
+    <details>
+      <summary>Kettle says it can't connect to my cluster</summary>
+      <p>Kettle uses the <code>ssh</code> built into macOS, without typing passwords for you. First check that this works in Terminal without asking for anything (replace <code>mycluster</code> with your host):</p>
+      <p><code>ssh -o BatchMode=yes mycluster 'squeue -u $USER'</code></p>
+      <p>If it asks for a password or fails, set up an SSH key for the cluster, or connection sharing (next question). If it works in Terminal but not in Kettle, email me the message Kettle shows.</p>
+    </details>
+    <details>
+      <summary>My cluster uses two-factor authentication</summary>
+      <p>Add connection sharing to the cluster's entry in <code>~/.ssh/config</code>:</p>
+      <table>
+        <tr><td><code>ControlMaster auto</code></td><td>share one login between connections</td></tr>
+        <tr><td><code>ControlPath ~/.ssh/cm-%r@%h:%p</code></td><td>where the shared connection lives (keep it inside <code>~/.ssh</code>)</td></tr>
+        <tr><td><code>ControlPersist 12h</code></td><td>how long it stays open</td></tr>
+      </table>
+      <p>Then log in once in Terminal and approve the second factor. Kettle reuses that login until it expires. When it does, the panel shows an error with a <strong>Log In in Terminal</strong> button.</p>
+    </details>
+    <details>
+      <summary><code>squeue</code> isn't found</summary>
+      <p>Some clusters only add Slurm to the <code>PATH</code> in interactive logins. In Kettle's settings, put the folder that contains <code>squeue</code> (for example <code>/opt/slurm/bin</code>) under <strong>Extra PATH on the cluster</strong>.</p>
+    </details>
+    <details>
+      <summary>Which notifications does Kettle send?</summary>
+      <ul>
+        <li>A job <strong>completed</strong> (you can turn these off in settings), <strong>failed</strong>, <strong>timed out</strong>, <strong>ran out of memory</strong> or was <strong>cancelled</strong>.</li>
+        <li>A running job is <strong>close to its time limit</strong> (choose how early in settings).</li>
+        <li>Optionally, a pending job <strong>started running</strong>, and the cluster <strong>can't be reached</strong> for 10 minutes.</li>
+      </ul>
+      <p>Array jobs are grouped into one notification, and big batches into a summary.</p>
+    </details>
+    <details>
+      <summary>Notifications don't appear</summary>
+      <p>Open <strong>System Settings → Notifications → Kettle</strong> and turn on <strong>Allow notifications</strong>.</p>
+    </details>
+    <details>
+      <summary>Kettle stopped checking, or the kettle looks faded</summary>
+      <p>Checking is paused. Click the kettle and press the play button, or <strong>Resume Now</strong>. A pause chosen "until I resume" stays on until you do, even after restarting your Mac.</p>
+    </details>
+    <details>
+      <summary>I opened Kettle but can't see it</summary>
+      <p>Kettle only appears in the menu bar. If your menu bar is crowded (especially on MacBooks with a notch), the kettle may be hidden behind other icons. Quit a few other menu bar apps, and check in <strong>System Settings → Menu Bar</strong> that Kettle is allowed to appear.</p>
+    </details>
+    <details>
+      <summary>How do I make Kettle open when I log in?</summary>
+      <p>In Kettle's settings, tick <strong>Open Kettle at login</strong>. You can also manage it in <strong>System Settings → General → Login Items</strong>.</p>
+    </details>
+    <details>
+      <summary>Why does Kettle need my <code>~/.ssh</code> folder?</summary>
+      <p>So that <code>ssh</code> can use your configuration, keys, known hosts and shared logins, exactly as it does in Terminal. Kettle only reads that folder through <code>ssh</code>; it never copies, uploads or changes your keys.</p>
+    </details>
+    <details>
+      <summary>Where is my data, and how do I delete it?</summary>
+      <p>Kettle's settings and its record of recent jobs stay on your Mac. See the <a href="privacy.html">privacy policy</a>. To erase them, quit Kettle, then in Finder choose <strong>Go → Go to Folder…</strong>, enter <code>~/Library/Containers/com.georgealestas.kettle</code> and move that folder to the Trash.</p>
+    </details>
+    <details>
+      <summary>Does Kettle work with schedulers other than Slurm?</summary>
+      <p>Not yet. Kettle reads Slurm's <code>squeue</code> and <code>sacct</code>. If you'd like support for PBS, LSF, Grid Engine or HTCondor, email me.</p>
+    </details>
+    <details>
+      <summary>What do I need to run Kettle?</summary>
+      <p>macOS 13 Ventura or later, on a Mac with Apple silicon or an Intel processor, and SSH access to a Slurm cluster's login node.</p>
+    </details>
+  </div>
+
+  <h2>Contact</h2>
+  <p>Questions, bugs or ideas? Email <a href="mailto:alestasg@gmail.com?subject=Kettle%20support">alestasg@gmail.com</a>. It helps to include your macOS version, Kettle's version (in Finder, select Kettle in Applications and choose <strong>File → Get Info</strong>) and the message Kettle shows, if any.</p>
+
+  <footer>
+    © 2026 Georgios Alestas · <a href="privacy.html">Privacy policy</a><br>
+    Slurm is a trademark of SchedMD LLC. Kettle is not affiliated with SchedMD.
+  </footer>
+</main>
+</body>
+</html>

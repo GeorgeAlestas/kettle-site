@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kettle Privacy Policy</title>
+  <meta name="description" content="Kettle doesn't collect any data. It talks only to the cluster you choose, over your own SSH.">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Privacy Policy</h1>
+  <p class="updated">Kettle for macOS · Effective 18 December 2026</p>
+
+  <p class="summary"><strong>In short:</strong> Kettle doesn't collect any data. It connects only to the cluster you enter, over your own SSH, and everything it saves stays on your Mac.</p>
+
+  <h2>Who makes Kettle</h2>
+  <p>Kettle is made by Georgios Alestas, an independent developer ("I" in this policy). You can reach me at <a href="mailto:alestasg@gmail.com">alestasg@gmail.com</a>.</p>
+
+  <h2>Information Kettle collects</h2>
+  <p>None. Kettle has no accounts, no analytics, no advertising, no tracking and no third-party code, and it never sends information about you or your Mac to me or to anyone else.</p>
+
+  <h2>What Kettle connects to</h2>
+  <p>Only the computing cluster you enter in Kettle's settings. Kettle connects to it with the <code>ssh</code> program built into macOS, using your own SSH configuration and keys, and runs Slurm's <code>squeue</code> and <code>sacct</code> to read your own job list. When you ask it to cancel a job, it runs <code>scancel</code>. Nothing is installed on the cluster, and nothing Kettle reads there is sent anywhere else.</p>
+  <p>In demo mode (the host <code>demo</code>), Kettle doesn't connect to anything: the simulated cluster runs on your Mac.</p>
+
+  <h2>Your SSH files</h2>
+  <p>Kettle lets <code>ssh</code> use your <code>~/.ssh</code> folder (configuration, keys, known hosts and shared logins), exactly as it does in Terminal. Kettle doesn't copy, upload or change your keys, and it doesn't read any other part of your home folder.</p>
+
+  <h2>Information stored on your Mac</h2>
+  <p>To work, Kettle saves a few things locally, inside its own sandbox folder on your Mac:</p>
+  <ul>
+    <li>Your settings, such as the SSH host, how often to check, which notifications to send, and whether checking is paused.</li>
+    <li>A short record of the jobs it last saw (job IDs, names and states), so it can tell you about jobs that ended while it was closed. Entries older than three days are dropped.</li>
+  </ul>
+  <p>This information never leaves your Mac through Kettle. It is included in your own backups (for example Time Machine) like any other file on your Mac. You can delete it at any time: quit Kettle, choose <strong>Go → Go to Folder…</strong> in Finder, enter <code>~/Library/Containers/com.georgealestas.kettle</code> and move that folder to the Trash.</p>
+
+  <h2>Notifications</h2>
+  <p>Kettle's notifications are created locally on your Mac when it sees a job change. No notification content is sent to any server. You control them in <strong>System Settings → Notifications → Kettle</strong>.</p>
+
+  <h2>Crash reports</h2>
+  <p>If you have turned on <strong>Share with app developers</strong> in <strong>System Settings → Privacy &amp; Security → Analytics &amp; Improvements</strong>, Apple may share anonymous crash and usage reports about Kettle with me. These don't identify you, and you can turn this off at any time.</p>
+
+  <h2>Email</h2>
+  <p>If you email me, I use your address and message only to reply and help you, and I don't share them with anyone.</p>
+
+  <h2>Children</h2>
+  <p>Kettle collects no information from anyone, including children.</p>
+
+  <h2>Your rights</h2>
+  <p>Because Kettle collects no personal data, I hold no information about you from the app that could be accessed, corrected or deleted. For anything about emails you've sent me, contact me at the address above.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If this policy changes, the new version will be posted on this page with a new effective date.</p>
+
+  <footer>
+    © 2026 Georgios Alestas · <a href="index.html">Kettle support</a>
+  </footer>
+</main>
+</body>
+</html>
